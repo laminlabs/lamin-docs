@@ -1,3 +1,4 @@
+- 👷 Refactor profiling and coverage tracking [PR](https://github.com/laminlabs/lamindb/pull/4112) [@falexwolf](https://github.com/falexwolf)
 - ✨ Enable `schema.itype = ln.Feature.uid` in analogy to identifier types like `bt.Gene.ensembl_gene_id` [PR](https://github.com/laminlabs/lamindb/pull/4115) [@falexwolf](https://github.com/falexwolf)
 - 🔒 Restrict local settings permissions [PR](https://github.com/laminlabs/lamindb-setup/pull/1446) [@ebadukhan](https://github.com/ebadukhan)
 - 🔒 Preserve literal settings values and database URL components [PR](https://github.com/laminlabs/lamindb-setup/pull/1447) [@ebadukhan](https://github.com/ebadukhan)
