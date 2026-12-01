@@ -39,14 +39,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       REPO: ${{ github.repository }}
-      GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+      GH_TOKEN: ${{ secrets.LAMIN_BUILD_DOCS }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.CROSS_REPO_TOKEN }}
+          token: ${{ secrets.LAMIN_BUILD_DOCS }}
 
       - name: Resolve tag and date
         id: resolve
