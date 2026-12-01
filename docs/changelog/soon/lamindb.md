@@ -1,3 +1,4 @@
+- 🔒 Preserve literal settings values and database URL components [PR](https://github.com/laminlabs/lamindb-setup/pull/1447) [@ebadukhan](https://github.com/ebadukhan)
 - 🚸 Model precision of timestamps similar to how LaminDB models precision of integers and floats [PR](https://github.com/laminlabs/lamindb/pull/4114) [@falexwolf](https://github.com/falexwolf)
 - 🐛 Preserve explicit `coerce=False` in the Schema constructor [PR](https://github.com/laminlabs/lamindb/pull/4106) [@AllaVinner](https://github.com/AllaVinner)
 - 🚸 Accept `extra_data` in `Artifact()`, `Run()`, and `Record()` [PR](https://github.com/laminlabs/lamindb/pull/4111) [@falexwolf](https://github.com/falexwolf)
