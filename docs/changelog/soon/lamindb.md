@@ -1,3 +1,4 @@
+- :recycle: Reuse hub-scoped AWS credentials for run inputs [PR](https://github.com/laminlabs/lamin-cli/pull/329) [@jpfeuffer](https://github.com/jpfeuffer)
 - ♻️ Enable setting and querying backward features involving `Artifact` and `Run` [PR](https://github.com/laminlabs/lamindb/pull/4113) [@falexwolf](https://github.com/falexwolf)
 - 👷 Track coverage [PR](https://github.com/laminlabs/lamin-cli/pull/331) [@falexwolf](https://github.com/falexwolf)
 - :construction_worker: Refactor coverage management [PR](https://github.com/laminlabs/lamindb-setup/pull/1452) [@falexwolf](https://github.com/falexwolf)
