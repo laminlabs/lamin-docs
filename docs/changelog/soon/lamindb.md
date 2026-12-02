@@ -1,3 +1,4 @@
+- :construction_worker: Refactor coverage management [PR](https://github.com/laminlabs/lamindb-setup/pull/1452) [@falexwolf](https://github.com/falexwolf)
 - 👷 Refactor profiling [PR](https://github.com/laminlabs/lamindb-setup/pull/1451) [@falexwolf](https://github.com/falexwolf)
 - 👷 Refactor profiling [PR](https://github.com/laminlabs/lamin-cli/pull/330) [@falexwolf](https://github.com/falexwolf)
 - ✨ Add schema evolution tool: `lamin evolve` [PR](https://github.com/laminlabs/lamindb/pull/4096) [@AllaVinner](https://github.com/AllaVinner)
