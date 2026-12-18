@@ -1,0 +1,1 @@
+- 🐛 Do not automatically show `values_through` features in `record.features.get_values()` [PR](https://github.com/laminlabs/lamindb/pull/4134) [@falexwolf](https://github.com/falexwolf)
