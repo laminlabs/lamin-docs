@@ -33,11 +33,6 @@ jobs:
           uv pip install --system -U dirsync pytest requests nbstripout
           uv pip install --system lamindb
       - run: sudo apt-get -y install graphviz
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
       - run: nox -s install
       - run: nox -s pull_artifacts
       - run: nox -s run_nbs
