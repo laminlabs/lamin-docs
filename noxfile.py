@@ -7,7 +7,7 @@ from pathlib import Path
 
 import nox
 from dirsync import sync
-from laminci import convert_executable_md_files
+from laminci import convert_executable_md_files, pull_docs_zip
 from laminci.laminr_converter import convert_markdown_python_to_tabbed
 from laminci.nox import install_lamindb, run, run_pre_commit
 
@@ -82,11 +82,8 @@ def add_line_after(content: str, after: str, new_line: str) -> str:
     return "\n".join(lines)
 
 
-def pull_from_s3_and_unpack(zip_filename) -> None:
-    subprocess.run(
-        f"aws s3 cp s3://lamin-site-assets/docs/{zip_filename} {zip_filename}",
-        shell=True,
-    )
+def pull_and_unpack(zip_filename) -> None:
+    pull_docs_zip(zip_filename)
     shutil.unpack_archive(zip_filename, zip_filename.replace(".zip", ""))
 
 
@@ -102,7 +99,7 @@ def sync_path(path, target_path):
 @nox.session
 def pull_artifacts(session):
     # lamindb
-    pull_from_s3_and_unpack("lamindb.zip")
+    pull_and_unpack("lamindb.zip")
     Path("lamindb/README.ipynb").unlink()
     Path("lamindb/README.md").unlink()
     # pull README.md from tmp_lamindb, i.e., the main branch of lamindb
@@ -136,17 +133,17 @@ def pull_artifacts(session):
         sync_path(path, Path("docs/faq") / path.name)
 
     # laminr
-    pull_from_s3_and_unpack("laminr.zip")
+    pull_and_unpack("laminr.zip")
     Path("laminr/r-quickstart.R").rename("docs/includes/r-quickstart.R")
 
     # pipelines
-    pull_from_s3_and_unpack("redun-lamin.zip")
+    pull_and_unpack("redun-lamin.zip")
     Path("redun-lamin/redun.ipynb").rename("docs/redun.ipynb")
-    pull_from_s3_and_unpack("snakemake-lamin.zip")
+    pull_and_unpack("snakemake-lamin.zip")
     Path("snakemake-lamin/bulk_rna_seq.ipynb").rename("docs/snakemake.ipynb")
 
     # nf-lamin
-    pull_from_s3_and_unpack("nf-lamin.zip")
+    pull_and_unpack("nf-lamin.zip")
     nflamin_mapped_content = {
         "guide/": "nextflow/",
         "reference/": "nf-lamin/",
@@ -176,7 +173,7 @@ def pull_artifacts(session):
     replace_content("docs/nf-lamin.md", nflamin_mapped_content)
 
     # mlops
-    pull_from_s3_and_unpack("lamin-mlops.zip")
+    pull_and_unpack("lamin-mlops.zip")
     for path in Path("lamin-mlops/").glob("**/*"):
         if path.name in {"index.md", "conf.py"}:
             continue
@@ -186,13 +183,13 @@ def pull_artifacts(session):
             sync_path(path, Path("docs") / path.name)
 
     # cellxgene-lamin
-    pull_from_s3_and_unpack("cellxgene-lamin.zip")
+    pull_and_unpack("cellxgene-lamin.zip")
     for path in Path("cellxgene-lamin/").glob("*"):
         if path.name.endswith(("cellxgene.ipynb", "cellxgene-curate.ipynb")):
             sync_path(path, Path("docs") / path.name)
 
     # lamin-spatial
-    pull_from_s3_and_unpack("lamin-spatial.zip")
+    pull_and_unpack("lamin-spatial.zip")
     for path in Path("lamin-spatial/").glob("*"):
         if path.name == "rxrx.ipynb":
             sync_path(path, Path("docs") / path.name)
@@ -202,7 +199,7 @@ def pull_artifacts(session):
             sync_path(path, Path("docs") / path.name)
 
     # use-cases
-    pull_from_s3_and_unpack("lamin-usecases.zip")
+    pull_and_unpack("lamin-usecases.zip")
     for path in Path("lamin-usecases/").glob("*"):
         if (
             path.name == "index.md"
@@ -216,7 +213,7 @@ def pull_artifacts(session):
         sync_path(path, Path("docs") / path.name)
 
     # lamin-agents
-    pull_from_s3_and_unpack("lamin-agents.zip")
+    pull_and_unpack("lamin-agents.zip")
     for path in Path("lamin-agents/").glob("*"):
         if path.name in {"README.md", "index.md", "conf.py", "changelog.md"}:
             continue
@@ -224,7 +221,7 @@ def pull_artifacts(session):
         sync_path(path, Path("docs") / path.name)
 
     # public ontology guides
-    pull_from_s3_and_unpack("bionty.zip")
+    pull_and_unpack("bionty.zip")
     for path in Path("bionty").glob("*"):
         if path.stem not in ONTOLOGY_DOC_STEMS:
             continue
