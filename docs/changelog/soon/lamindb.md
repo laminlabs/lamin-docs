@@ -1,2 +1,3 @@
+- 🐛 Return flow result when saving run logs fails [PR](https://github.com/laminlabs/lamindb/pull/4136) [@chaichontat](https://github.com/chaichontat)
 - 🔒 Extend secret redaction to run metadata and attachments [PR](https://github.com/laminlabs/lamindb/pull/4080) [@ebadukhan](https://github.com/ebadukhan)
 - 🐛 Do not automatically show `values_through` features in `record.features.get_values()` [PR](https://github.com/laminlabs/lamindb/pull/4134) [@falexwolf](https://github.com/falexwolf)
