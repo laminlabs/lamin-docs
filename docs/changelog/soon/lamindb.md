@@ -1,3 +1,4 @@
+- 🐛 Allow `key_is_virtual=True` when registering managed artifact paths [PR](https://github.com/laminlabs/lamindb/pull/4129) [@sheetalgiri](https://github.com/sheetalgiri)
 - 🐛 Publish artifact versions only after the upload finishes [PR](https://github.com/laminlabs/lamindb/pull/4127) [@falexwolf](https://github.com/falexwolf)
 - 🐛 Return flow result when saving run logs fails [PR](https://github.com/laminlabs/lamindb/pull/4136) [@chaichontat](https://github.com/chaichontat)
 - 🔒 Extend secret redaction to run metadata and attachments [PR](https://github.com/laminlabs/lamindb/pull/4080) [@ebadukhan](https://github.com/ebadukhan)
