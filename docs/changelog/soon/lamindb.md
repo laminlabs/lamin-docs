@@ -1,3 +1,4 @@
+- ⬆️ Upgrade lamindb-setup [PR](https://github.com/laminlabs/lamindb/pull/4141) [@Koncopd](https://github.com/Koncopd)
 - 🏗️ Send query values as bind parameters to a second Postgres instance [PR](https://github.com/laminlabs/lamindb/pull/4140) [@chaichontat](https://github.com/chaichontat)
 - 🐛 Allow `key_is_virtual=True` when registering managed artifact paths [PR](https://github.com/laminlabs/lamindb/pull/4129) [@sheetalgiri](https://github.com/sheetalgiri)
 - 🐛 Publish artifact versions only after the upload finishes [PR](https://github.com/laminlabs/lamindb/pull/4127) [@falexwolf](https://github.com/falexwolf)
